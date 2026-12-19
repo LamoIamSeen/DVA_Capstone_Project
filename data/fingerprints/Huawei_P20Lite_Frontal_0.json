@@ -1,0 +1,9 @@
+{
+  "camera_name": "Huawei_P20Lite_Frontal_0",
+  "fingerprint_shape": [
+    1080,
+    1920
+  ],
+  "fingerprint_dtype": "float32",
+  "checksum_sha256": "1b69f458b33fd7ad9f5911c0cce7daa382066380f37309291d98f4fb9e8ef8c1"
+}

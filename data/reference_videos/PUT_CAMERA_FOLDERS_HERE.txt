@@ -1,0 +1,1 @@
+Copy the camera sub-folders from your PRNU project's data\reference_videos here.

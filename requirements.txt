@@ -1,0 +1,23 @@
+# DVA web app: Python packages
+# Python 3.10 - 3.13 (tested on 3.13). Install with:  pip install -r requirements.txt
+# Versions in comments are the ones the app was tested with.
+
+# Web server
+flask>=3.0              # tested 3.1.3 (brings werkzeug, jinja2, click, itsdangerous, blinker, markupsafe)
+waitress>=3.0           # tested 3.0.2  - production server, works on Windows + Linux + macOS
+gunicorn>=22.0 ; sys_platform != "win32"   # tested 27.0.1 - optional production server for Linux/macOS
+
+# Numerics / image processing (all three modules)
+numpy>=1.26             # tested 2.5.3
+opencv-python-headless>=4.8   # tested 5.0.0 - headless build: no GUI libraries needed on servers
+scipy>=1.11             # tested 1.18.1 - PRNU Wiener filtering
+PyWavelets>=1.5         # tested 1.10.0 - PRNU wavelet denoising
+scikit-learn>=1.3       # tested 1.9.1  - PRNU ROC / validation metrics
+matplotlib>=3.8         # tested 3.11.2 - PRNU charts and ranking report (Agg backend, no display needed)
+tqdm>=4.66              # tested 4.70.1 - progress bars used by prnu/functions.py
+
+# C2PA provenance
+c2pa-python>=0.39       # tested 0.39.1
+
+# NOT a pip package, install separately:
+#   ffmpeg  (needed by the FFT check)  -> see README "Deploying on a server"

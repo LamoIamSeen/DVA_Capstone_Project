@@ -1,0 +1,9 @@
+{
+  "camera_name": "AI-Videos_v",
+  "fingerprint_shape": [
+    1920,
+    1080
+  ],
+  "fingerprint_dtype": "float32",
+  "checksum_sha256": "13fb37127d48a295945bdfe6d5a93de3ba8cd34d22fe9d27f4daa2c358376f2c"
+}

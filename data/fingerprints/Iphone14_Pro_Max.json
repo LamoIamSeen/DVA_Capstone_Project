@@ -1,0 +1,9 @@
+{
+  "camera_name": "Iphone14_Pro_Max",
+  "fingerprint_shape": [
+    1080,
+    1920
+  ],
+  "fingerprint_dtype": "float32",
+  "checksum_sha256": "8cf4365f3ce3a8b46b8ae274ff2fe0162b64974809707dc71d124958a5aa3d23"
+}

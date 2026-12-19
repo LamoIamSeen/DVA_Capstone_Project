@@ -1,0 +1,9 @@
+{
+  "camera_name": "Samsung_Ultra_S23",
+  "fingerprint_shape": [
+    1080,
+    1920
+  ],
+  "fingerprint_dtype": "float32",
+  "checksum_sha256": "d4ab30525977fe84657d63f4943d076ac7bf91a6a63f62d49372443a06e80319"
+}

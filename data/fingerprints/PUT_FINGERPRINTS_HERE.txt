@@ -1,0 +1,1 @@
+Copy all .npy + .json files from your PRNU project's data\fingerprints here.

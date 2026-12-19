@@ -1,0 +1,9 @@
+{
+  "camera_name": "iPhone_12",
+  "fingerprint_shape": [
+    1080,
+    1920
+  ],
+  "fingerprint_dtype": "float32",
+  "checksum_sha256": "f95bcd44df874fc8f75ce83093e701596b7483692c88c906ee345c6692041c65"
+}

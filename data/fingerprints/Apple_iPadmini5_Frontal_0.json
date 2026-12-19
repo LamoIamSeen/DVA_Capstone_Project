@@ -1,0 +1,9 @@
+{
+  "camera_name": "Apple_iPadmini5_Frontal_0",
+  "fingerprint_shape": [
+    1080,
+    1920
+  ],
+  "fingerprint_dtype": "float32",
+  "checksum_sha256": "69837b3832c250c8f328d2526c930820df4e70028a2970472e260ff4ecbd8d60"
+}

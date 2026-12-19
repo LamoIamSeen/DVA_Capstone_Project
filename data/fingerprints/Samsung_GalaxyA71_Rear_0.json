@@ -1,0 +1,9 @@
+{
+  "camera_name": "Samsung_GalaxyA71_Rear_0",
+  "fingerprint_shape": [
+    1080,
+    1920
+  ],
+  "fingerprint_dtype": "float32",
+  "checksum_sha256": "a28b8a36934dcb93c1a48f45a9bbf886dfa7d6accadd0ecd34c48b0a3094c0aa"
+}

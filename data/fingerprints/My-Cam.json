@@ -1,0 +1,9 @@
+{
+  "camera_name": "My-Cam",
+  "fingerprint_shape": [
+    1080,
+    608
+  ],
+  "fingerprint_dtype": "float32",
+  "checksum_sha256": "c22a98cfec3c4365a0995ef7b0717a1aa3b28e9834dfd2433ea29710134c6bb0"
+}

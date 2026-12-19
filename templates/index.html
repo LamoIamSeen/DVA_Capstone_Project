@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVA · Digital Video Authentication</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" data-goto="home">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>DVA</h1>
+      <p>Digital Video Authentication</p>
+    </div>
+  </a>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="home" role="tab">Home</button>
+    <button class="tab" data-view="analyze" role="tab">Analyze</button>
+    <button class="tab" data-view="history" role="tab">History</button>
+    <button class="tab" data-view="about" role="tab">About us</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ══════════ HOME ══════════ -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <span class="eyebrow">Digital Video Authentication</span>
+      <h2>Is this video <em>real</em>?</h2>
+      <p>Upload a video and DVA runs three independent checks on it: its digital label, its camera fingerprint
+        and its hidden texture. Then it tells you, in plain words, what the evidence says.</p>
+      <div class="hero-actions">
+        <button class="btn primary big" data-goto="analyze">Analyze a video</button>
+        <button class="btn ghost big" data-goto="about">About the project</button>
+      </div>
+    </div>
+
+    <h3 class="home-h">The three checks</h3>
+    <div class="engines">
+      <article class="engine c2pa">
+        <div class="eng-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="eng-step">Check 1 · C2PA</span>
+        <h4>The digital label</h4>
+        <p>Some cameras, phones and AI tools attach a signed label to the videos they make, a bit like a
+          birth certificate saying who made the file and how. DVA reads that label and checks the signature
+          is still intact.</p>
+        <ul>
+          <li>Label says “made by AI” → strong sign it is AI</li>
+          <li>Signature broken → the file was changed afterwards</li>
+          <li>No label → normal for most videos; proves nothing</li>
+        </ul>
+      </article>
+      <article class="engine prnu">
+        <div class="eng-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5c-1-1.7-1.5-3.6-1.5-5.5a6 6 0 0 1 12 0M12 13c0 3-.6 5.6-2 8M15 14c0 2.6-.4 4.8-1.3 6.7M9 13a3 3 0 0 1 6 0M18 16.5c.1-.8.1-1.6 0-2.5M5 8.5A8 8 0 0 1 19 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <span class="eng-step">Check 2 · PRNU</span>
+        <h4>The camera fingerprint</h4>
+        <p>Every camera sensor has tiny manufacturing flaws that leave an invisible pattern in every frame,
+          like a fingerprint. DVA compares the video's pattern with the fingerprints of cameras it already knows.</p>
+        <ul>
+          <li>Match → filmed by that real camera; AI cannot fake this</li>
+          <li>No match → not from a camera we know; <b>not</b> proof of AI</li>
+        </ul>
+      </article>
+      <article class="engine fft">
+        <div class="eng-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-6 3 12 3-9 2 3h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="eng-step">Check 3 · FFT</span>
+        <h4>The hidden texture</h4>
+        <p>Real cameras leave a fine grain in the image. AI-generated video often has a smoother,
+          different fine texture. DVA measures that texture mathematically.</p>
+        <ul>
+          <li>A quick hint, right about 2 times out of 3</li>
+          <li>Used as a tie-breaker; it never decides on its own</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="home-split">
+      <div class="panel">
+        <h3 class="home-h small">How the final answer is chosen</h3>
+        <p class="sec-sub">The checks are not equally strong, so DVA does not simply average them. The strongest evidence wins:</p>
+        <ul class="outcomes">
+          <li><span class="dot ai"></span><b>AI-generated</b><span>The file's own label says it was made by AI.</span></li>
+          <li><span class="dot real"></span><b>Authentic camera footage</b><span>Its fingerprint matches a real, known camera.</span></li>
+          <li><span class="dot tamper"></span><b>Modified after signing</b><span>The label's signature no longer matches the file.</span></li>
+          <li><span class="dot ai"></span><b>Likely AI-generated</b><span>Its fingerprint matches our set of known AI videos.</span></li>
+          <li><span class="dot real"></span><b>Signed, no AI declared</b><span>A trusted signer vouches for the file.</span></li>
+          <li><span class="dot lean"></span><b>Inconclusive</b><span>No strong evidence; only the texture check gives a hint.</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 class="home-h small">Good to know</h3>
+        <ul class="facts">
+          <li><b>“Inconclusive” is an honest answer.</b> Most videos carry no label and come from cameras we have
+            never seen, so sometimes the evidence simply isn't there.</li>
+          <li><b>Every result shows its reasons.</b> You see what each check found and how much weight it carried.</li>
+          <li><b>Your video stays on this computer.</b> It is analyzed locally and deleted when the analysis ends.</li>
+          <li><b>It takes a minute or two.</b> The camera fingerprint check is the slow one; a progress bar shows where it is.</li>
+        </ul>
+        <button class="btn primary" data-goto="analyze">Try it with a video</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ANALYZE ══════════ -->
+  <section id="view-analyze" class="view">
+    <form id="upload-form" class="panel upload">
+      <label id="drop" class="drop" for="file">
+        <input id="file" type="file" accept="video/*,.mov,.mkv" hidden>
+        <svg viewBox="0 0 24 24" class="drop-icon" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="drop-main" id="drop-main">Drop a video here or click to choose</span>
+        <span class="drop-sub" id="drop-sub">MP4, MOV, AVI, MKV · up to {{ max_mb }} MB</span>
+      </label>
+      <div class="opts">
+        <label class="field">
+          <span>Claimed source camera</span>
+          <select id="claimed">
+            <option value="">Infer from file name</option>
+          </select>
+        </label>
+        <div class="field">
+          <span>PRNU depth</span>
+          <div class="seg">
+            <label><input type="radio" name="preset" value="quick"><b>Quick</b><i>60 frames</i></label>
+            <label><input type="radio" name="preset" value="standard" checked><b>Standard</b><i>200 frames</i></label>
+          </div>
+        </div>
+        <button id="go" class="btn primary" type="submit" disabled>Analyze video</button>
+      </div>
+      <p id="lib-warning" class="hint warn" hidden></p>
+    </form>
+
+    <div id="run" hidden>
+      <div id="verdict" class="verdict pending">
+        <div class="verdict-head">
+          <div class="verdict-dot"></div>
+          <div>
+            <div class="verdict-kicker" id="v-file"></div>
+            <h2 id="v-title">Analyzing…</h2>
+            <p id="v-basis"></p>
+          </div>
+        </div>
+        <ul id="v-notes" class="notes"></ul>
+        <table id="v-evidence" class="evidence" hidden>
+          <thead><tr><th>Check</th><th>Finding</th><th>Points to</th><th>Weight</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="v-actions" class="actions" hidden>
+          <a id="dl-json" class="btn ghost" href="#">Download report (JSON)</a>
+          <a id="dl-txt" class="btn ghost" href="#" hidden>PRNU ranking report (TXT)</a>
+          <button id="again" class="btn ghost" type="button">Analyze another video</button>
+        </div>
+      </div>
+
+      <section id="intake" class="intake" hidden>
+        <header><span class="tag">00</span><h3>File check</h3><span class="chip"></span></header>
+        <p class="intake-reason"></p>
+        <ul class="checks"></ul>
+        <dl class="kv intake-facts"></dl>
+      </section>
+
+      <div class="modules">
+        <article class="mod" id="mod-c2pa">
+          <header><span class="tag">01</span><h3>C2PA provenance</h3><span class="chip">waiting</span></header>
+          <div class="bar"><i></i></div>
+          <p class="msg">Reads the signed manifest, if the file has one.</p>
+          <div class="body"></div>
+        </article>
+        <article class="mod" id="mod-prnu">
+          <header><span class="tag">02</span><h3>PRNU sensor fingerprint</h3><span class="chip">waiting</span></header>
+          <div class="bar"><i></i></div>
+          <p class="msg">Correlates sensor noise with each reference camera.</p>
+          <div class="body"></div>
+        </article>
+        <article class="mod" id="mod-fft">
+          <header><span class="tag">03</span><h3>FFT noise spectrum</h3><span class="chip">waiting</span></header>
+          <div class="bar"><i></i></div>
+          <p class="msg">Measures the slope of the fine-noise spectrum.</p>
+          <div class="body"></div>
+        </article>
+      </div>
+
+      <section id="prnu-detail" class="panel" hidden>
+        <h3 class="sec">PRNU camera ranking · top 5</h3>
+        <p class="sec-sub" id="prnu-sub"></p>
+        <div id="rank-chart" class="chart"></div>
+        <div class="row2">
+          <div>
+            <h4 class="sub">Per-frame PCE · <span id="frame-cam"></span></h4>
+            <div class="frame-pick" id="frame-pick"></div>
+            <div id="frame-chart" class="chart"></div>
+          </div>
+          <div id="claimed-box"></div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ══════════ HISTORY ══════════ -->
+  <section id="view-history" class="view">
+    <div class="panel">
+      <h3 class="sec">Recent analyses</h3>
+      <ul id="history" class="history"></ul>
+    </div>
+  </section>
+  <!-- ══════════ ABOUT ══════════ -->
+  <section id="view-about" class="view">
+    <div class="about">
+      <div>
+        <span class="eyebrow">About DVA</span>
+        <h2 class="about-title">What is <em>DVA</em>?</h2>
+        <p>DVA (Digital Video Authentication) is a forensic video verification system designed to detect
+          AI generation, manipulation and provenance tampering in digital video files.</p>
+        <p>It combines three independent analysis engines into one verdict engine. Because each engine looks at
+          a different kind of evidence, fooling one of them is not enough to fool the system, and every verdict
+          comes with the reasons behind it.</p>
+        <p>DVA was developed as our <b>Capstone 2 project at Al-Hussein bin Abdullah Technical University (HTU)</b>.
+          The backend is written in Python with a modular design: each engine is a separate module behind one
+          shared interface, so engines can be improved or added independently.</p>
+
+        <div class="mod-cards">
+          <div class="mod-card c2pa"><div class="eng-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>
+            <h4>C2PA: Provenance &amp; chain of custody</h4>
+            <p>Reads the signed C2PA manifest embedded by certified cameras, editing tools and AI generators.
+              Verifies the cryptographic signature, reports declared AI generation, and flags files changed after signing.</p></div></div>
+          <div class="mod-card prnu"><div class="eng-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5c-1-1.7-1.5-3.6-1.5-5.5a6 6 0 0 1 12 0M12 13c0 3-.6 5.6-2 8M15 14c0 2.6-.4 4.8-1.3 6.7M9 13a3 3 0 0 1 6 0M18 16.5c.1-.8.1-1.6 0-2.5M5 8.5A8 8 0 0 1 19 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div>
+            <h4>PRNU: Camera fingerprint matching</h4>
+            <p>Every sensor has a unique fixed-pattern noise (PRNU). DVA builds fingerprints from reference videos
+              and uses Peak-to-Correlation Energy (PCE), majority voting across frames and candidate ranking to attribute a video to its source camera.</p></div></div>
+          <div class="mod-card fft"><div class="eng-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-6 3 12 3-9 2 3h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>
+            <h4>FFT: Frequency-domain analysis</h4>
+            <p>Isolates the fine noise of each frame, takes its 2D Fourier spectrum and measures the slope of
+              its radial profile. AI-generated clips tend to have a lower slope than camera footage.</p></div></div>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">Analysis pipeline</span>
+        <ol class="pipeline">
+          <li><div class="pl-icon up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>Video upload</h4>
+            <p>The user uploads a test video. DVA validates it and queues it for analysis.</p></div></li>
+          <li><div class="pl-icon c2pa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>1 · C2PA validation</h4>
+            <p>Reads the embedded manifest, verifies its signature and checks for declared AI or tampering.</p></div></li>
+          <li><div class="pl-icon prnu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 18.5c-1-1.7-1.5-3.6-1.5-5.5a6 6 0 0 1 12 0M12 13c0 3-.6 5.6-2 8M15 14c0 2.6-.4 4.8-1.3 6.7M9 13a3 3 0 0 1 6 0M18 16.5c.1-.8.1-1.6 0-2.5M5 8.5A8 8 0 0 1 19 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><h4>2 · PRNU fingerprint match</h4>
+            <p>Extracts sensor noise from sampled frames and correlates it with every enrolled camera. Threshold, majority vote and score gap decide the match.</p></div></li>
+          <li><div class="pl-icon fft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-6 3 12 3-9 2 3h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>3 · FFT analysis</h4>
+            <p>Standardizes a 4-second window and compares the noise-spectrum slope with a calibrated cutoff.</p></div></li>
+          <li><div class="pl-icon vd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0L5 7Zm14 0-3 6a3 3 0 0 0 6 0l-3-6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>Verdict engine</h4>
+            <p>Weighs the evidence by strength and returns <b>Authentic</b>, <b>AI-generated</b>, <b>Likely AI-generated</b>,
+              <b>Modified after signing</b> or <b>Inconclusive</b>, with the reasons.</p></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="panel team">
+      <span class="eyebrow">The team</span>
+      <h3 class="home-h">Built by</h3>
+      <div class="members">
+        <div class="member"><div class="avatar">AI</div><div><b>Abdullah Istanbuli</b></div></div>
+        <div class="member"><div class="avatar">SQ</div><div><b>Salsabeel Qbln</b></div></div>
+        <div class="member"><div class="avatar">BA</div><div><b>Bayan Awwadeen</b></div></div>
+      </div>
+      <p class="team-foot">Capstone 2 Project · Al-Hussein bin Abdullah Technical University (HTU) · 2026</p>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
